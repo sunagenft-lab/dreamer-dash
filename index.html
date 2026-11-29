@@ -234,6 +234,15 @@ th{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
 .toast.show{transform:translateX(-50%) translateY(0)}
 footer{margin-top:26px;color:var(--muted);font-size:.9rem;text-align:center}
 .share-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+/* Top videos — the 150 artworks film and John O singing */
+.videos-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;align-items:start}
+@media(max-width:640px){.videos-grid{grid-template-columns:1fr}}
+.video-fig{margin:0}
+.video-fig video{width:100%;display:block;border-radius:14px;background:#0d1b33;box-shadow:0 8px 24px rgba(23,35,59,.18);object-fit:cover}
+.video-fig video.video-square{aspect-ratio:1/1}
+.video-fig video.video-portrait{aspect-ratio:9/16;max-width:330px;margin:0 auto}
+.video-fig figcaption{font-size:.92rem;color:var(--muted);margin-top:8px;text-align:center}
+.video-fig figcaption strong{color:var(--ink)}
 /* Climb video */
 .climb-video-wrap{max-width:640px;margin:14px auto 4px}
 .climb-video{width:100%;aspect-ratio:1/1;display:block;border-radius:14px;background:#0d1b33;box-shadow:0 8px 24px rgba(23,35,59,.18);object-fit:cover}
@@ -304,6 +313,28 @@ footer{margin-top:26px;color:var(--muted);font-size:.9rem;text-align:center}
     <div class="buy-cta">
       <a class="btn gold" href="https://imcollectibles.io/collections/dreamer-20/" target="_blank" rel="noopener" style="font-size:1.05rem;padding:15px 26px">Mint a DREAMER →</a>
       <span class="buy-price">Blind mint · <strong>7 XRP</strong> for holders · <strong>9 XRP</strong> public</span>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="card" aria-labelledby="videos-h">
+    <h2 id="videos-h">🎬 The song and the art</h2>
+    <p class="muted" style="margin-top:0">DREAMER is a song first. Watch the 150 artworks fly by to the lyrics, then hear John O sing it himself, with his guitar.</p>
+    <div class="videos-grid">
+      <figure class="video-fig">
+        <video class="video-square" controls playsinline preload="metadata" poster="assets/poster-dreamer-artworks.jpg" aria-label="The 150 DREAMER artworks video: the collection's artworks flying by with the DREAMER song lyrics on screen">
+          <source src="assets/dreamer-150-artworks.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <figcaption><strong>The 150 artworks</strong> — every DREAMER 1/1 flying by to the song's lyrics. 19 seconds.</figcaption>
+      </figure>
+      <figure class="video-fig">
+        <video class="video-portrait" controls playsinline preload="metadata" poster="assets/poster-john-o.jpg" aria-label="John O singing DREAMER with his guitar">
+          <source src="assets/john-o-singing-dreamer.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <figcaption><strong>John O sings DREAMER</strong> — John O with his guitar, singing the song himself. 1 minute 24.</figcaption>
+      </figure>
     </div>
   </section>
 
