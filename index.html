@@ -160,7 +160,7 @@ h1 em{color:var(--gold)}
 .pawn-shadow{width:52px;height:13px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(10,8,30,.55) 0%,rgba(10,8,30,.28) 55%,transparent 72%);margin-top:3px;filter:blur(1px)}
 .board-pawn.is-leader .pawn-shadow{width:68px;height:16px}
 .pawn-stem{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:22px;height:12px;background:inherit;border:2.5px solid #fff;border-top:0;border-radius:0 0 10px 10px;box-shadow:0 3px 4px rgba(0,0,0,.35)}
-/* Crowded rungs (rung 1 holds every 1-DREAMER wallet): smaller star pawns in one centred row */
+/* Crowded rungs (rung 1 holds every 1-DREAMER wallet, rung 2 holds five): smaller star pawns in one centred row */
 .board-pawn.is-crowd .piece{width:38px;height:38px;font-size:1.05rem;border-width:3px}
 .board-pawn.is-crowd .pawn-shadow{width:34px;height:8px}
 .board-pawn.is-crowd .pawn-stem{width:15px;height:8px;bottom:7px;border-width:2px}
@@ -684,7 +684,7 @@ function renderBoard(){
     var n=parseInt(key,10);
     var pt=rungPoint(n);
     var here=byPos[key];
-    var crowd = here.length>6;
+    var crowd = here.length>3;
     var spacing = crowd ? Math.min(82, 880/Math.max(1,here.length-1)) : 82;
     here.forEach(function(r,idx){
       var wrap=document.createElement("div");
@@ -698,10 +698,14 @@ function renderBoard(){
         var minC=rowWidth/2+44, maxC=BOARD_W-rowWidth/2-44;
         centerX = Math.max(minC, Math.min(maxC, 500));
       }
-      var stagger = crowd ? (idx%2===0 ? -8 : 8) : 0;
+      /* Only the big rung-1 crowd staggers. Rung 2's five holders sit in one
+         flat row, lifted clear of rung 1, so none of them drops to rung 1:
+         rung 2 is lifted up onto its star, rung 1 is eased down a little. */
+      var stagger = here.length>6 ? (idx%2===0 ? -4 : 4) : 0;
+      var lift = n===2 ? -12 : (n===1 ? 8 : 0);
       wrap.style.left=(((centerX+off)/BOARD_W)*100)+"%";
-      wrap.style.top=(((pt.y-14+stagger)/BOARD_H)*100)+"%";
-      wrap.style.zIndex=isLeader?6:4;
+      wrap.style.top=(((pt.y-14+stagger+lift)/BOARD_H)*100)+"%";
+      wrap.style.zIndex=isLeader?6:(n===2?5:4);
       var piece=makePiece(r, isLeader);
       var stem=document.createElement("span");
       stem.className="pawn-stem"; stem.style.background=r.color;
